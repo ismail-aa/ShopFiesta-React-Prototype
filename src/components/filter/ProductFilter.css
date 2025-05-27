@@ -1,0 +1,41 @@
+.filters-container {
+  display: flex;
+  gap: 0.8rem;
+  padding: 1rem 2rem;
+  overflow-x: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  position: sticky;
+  top: 60px; /* Below navbar */
+  z-index: 50;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.filter-button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 20px;
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.filter-button:hover {
+  background-color: #e0e0e0;
+}
+
+.filter-button.active {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .filters-container {
+    padding: 0.8rem 1rem;
+    top: 56px; /* Adjust based on your navbar height */
+  }
+}

@@ -4,6 +4,7 @@ import './Catalog.css';
 export default function Catalog() {
   return (
     <main className="catalog-container">
+      <br/><br/><br/>
       <h1 className="catalog-title">Products Catalog</h1>
       <div className="product-list">
         {products.map((product) => (
