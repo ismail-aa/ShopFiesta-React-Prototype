@@ -65,3 +65,28 @@
     gap: 1rem;
   }
 }
+
+.user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.login-time {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.logout-button:hover {
+  text-decoration: underline;
+}
