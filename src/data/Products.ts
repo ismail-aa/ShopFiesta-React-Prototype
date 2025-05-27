@@ -1,9 +1,14 @@
 import type { Product } from '../types/Products';
+import laptopImg from '../assets/images/laptop1.jpg';
+import shoesImg from '../assets/images/shoes1.jpg';
+import watchImg from '../assets/images/smartwatch1.png';
+import coffeeImg from '../assets/images/coffeemaker.jpeg';
+import speakerImg from '../assets/images/speaker1.jpg';
 
 export const products: Product[] = [
   {
     name: "Omen 16 Gaming Laptop",
-    image: "laptop1.jpg",
+    image: laptopImg,
     price: 1999.99,
     category: "Laptops",
     quantity: 10,
@@ -11,7 +16,7 @@ export const products: Product[] = [
   },
   {
     name: "Running Shoes",
-    image: "shoes1.jpg",
+    image: shoesImg,
     price: 599.99,
     category: "Footwear",
     quantity: 25,
@@ -19,7 +24,7 @@ export const products: Product[] = [
   },
   {
     name: "Smart Watch",
-    image: "smartwatch1.png",
+    image: watchImg,
     price: 749.99,
     category: "Wearables",
     quantity: 12,
@@ -27,7 +32,7 @@ export const products: Product[] = [
   },
   {
     name: "Coffee Maker",
-    image: "coffeemaker.jpeg",
+    image: coffeeImg,
     price: 179.99,
     category: "Home Appliances",
     quantity: 8,
@@ -35,7 +40,7 @@ export const products: Product[] = [
   },
   {
     name: "Bluetooth Speaker",
-    image: "speaker1.jpg",
+    image: speakerImg,
     price: 59.99,
     category: "Audio",
     quantity: 30,
