@@ -43,7 +43,15 @@ export const products: Product[] = [
     image: speakerImg,
     price: 59.99,
     category: "Audio",
-    quantity: 30,
+    quantity: 0,
     date: "2024-06-02"
+  },
+  {
+    name: "Omen 17 Gaming Laptop",
+    image: laptopImg,
+    price: 2099.99,
+    category: "Laptops",
+    quantity: 3,
+    date: "2025-01-06"
   }
 ];

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { products } from '../data/Products';
 import ProductFilter from '../components/filter/ProductFilter';
 import './Home.css';
+import { Link } from 'react-router-dom';
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<string>('All Products');
@@ -25,9 +26,10 @@ export default function Home() {
               <img src={product.image} alt={product.name} className="product-image" />
             </div>
             <h2>{product.name}</h2>
-            <p>Price: ${product.price.toFixed(2)}</p>
-            <p>Category: {product.category}</p>
-            <p>Stock: {product.quantity}</p>
+            <p>Price : ${product.price.toFixed(2)}</p>
+            <p>Category : {product.category} </p>
+            <Link to={`/product/${product.name.toLowerCase().replace(/\s+/g, '-')}`}
+              className="details-link">View Details Before Purchase</Link>
           </div>
         ))}
       </div>

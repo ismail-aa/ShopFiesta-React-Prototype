@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { products } from '../data/Products';
 import './Catalog.css';
 
@@ -21,6 +22,8 @@ export default function Catalog() {
             <p>Category: {product.category}</p>
             <p>Stock: {product.quantity}</p>
             <p>Added: {new Date(product.date).toLocaleDateString()}</p>
+            <Link to={`/product/${product.name.toLowerCase().replace(/\s+/g, '-')}`}
+              className="details-link">View Details Before Purchase</Link>
           </div>
         ))}
       </div>
