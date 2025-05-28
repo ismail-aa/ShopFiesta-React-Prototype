@@ -1,9 +1,14 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { products } from '../data/Products';
+import { useCart } from '../components/cart';
+import QuantitySelector from '../components/cart/QuantitySelector';
 import './Product.css';
 
 export default function Product() {
   const { id } = useParams();
+  const { addToCart, checkout } = useCart();
+  const [quantity, setQuantity] = useState(1);
   
   const product = products.find(p => 
     p.name.toLowerCase().replace(/\s+/g, '-') === id
@@ -15,6 +20,22 @@ export default function Product() {
 
   const isOutOfStock = product.quantity <= 0;
 
+  const handleAddToCart = () => {
+    if (!isOutOfStock) {
+      addToCart(product, quantity);
+    }
+  };
+
+  const handleBuyNow = () => {
+    if (!isOutOfStock) {
+      addToCart(product, quantity);
+      checkout();
+      // In a real app, you would update the product stock here
+      // For now, we'll just log it
+      console.log(`Purchased ${quantity} of ${product.name}`);
+    }
+  };
+
   return (
     <main className="product-details-container">
       <div className="product-image-section">
@@ -25,7 +46,6 @@ export default function Product() {
         />
       </div>
       
-      <br/><br/>
       <div className="product-info-section">
         <h1>{product.name}</h1>
         
@@ -38,15 +58,26 @@ export default function Product() {
         </div>
         
         <div className="product-actions">
+          {!isOutOfStock && (
+            <QuantitySelector 
+              value={quantity}
+              max={product.quantity}
+              onChange={setQuantity}
+            />
+          )}
+          
           <button 
             className={`add-to-cart ${isOutOfStock ? 'disabled' : ''}`}
             disabled={isOutOfStock}
+            onClick={handleAddToCart}
           >
             {isOutOfStock ? 'Unavailable' : 'Add to Cart'}
           </button>
+          
           <button 
             className={`buy-now ${isOutOfStock ? 'disabled' : ''}`}
             disabled={isOutOfStock}
+            onClick={handleBuyNow}
           >
             {isOutOfStock ? 'Unavailable' : 'Buy Now'}
           </button>
