@@ -1,6 +1,6 @@
 # TP-React-AalaouiIsmail
 
-This project was created using VITE v6.3.5 using the command ``` npm i -g vite ```
+This project was created using VITE v6.3.5 using the command ``` npm create vite@latest ```
 
 # About :
 
